@@ -13,6 +13,8 @@ function SubjectForm({ addSubject }) {
     semester: ""
   });
 
+  const [error, setError] = useState("");
+
 
   const handleChange = (e) => {
 
@@ -21,6 +23,7 @@ function SubjectForm({ addSubject }) {
       [e.target.name]: e.target.value
     });
 
+    setError("");
   };
 
 
@@ -28,10 +31,46 @@ function SubjectForm({ addSubject }) {
 
     e.preventDefault();
 
+    // Subject name validation
+    if (subject.subjectName.trim() === "") {
+      setError("Please enter the subject name.");
+      return;
+    }
+
+    // Theory marks validation
+    if (
+      Number(subject.theoryMarks) < 0 ||
+      Number(subject.theoryMarks) > 100
+    ) {
+      setError("Theory marks must be between 0 and 100.");
+      return;
+    }
+
+    // ICA marks validation
+    if (
+      Number(subject.icaMarks) < 0 ||
+      Number(subject.icaMarks) > 100
+    ) {
+      setError("ICA marks must be between 0 and 100.");
+      return;
+    }
+
+    // Credits validation
+    if (Number(subject.credits) <= 0) {
+      setError("Credits must be greater than 0.");
+      return;
+    }
+
+    // Semester validation
+    if (subject.semester === "") {
+      setError("Please select a semester.");
+      return;
+    }
+
+    // If everything is valid
     addSubject(subject);
 
     navigate("/");
-
   };
 
 
@@ -39,8 +78,7 @@ function SubjectForm({ addSubject }) {
 
     <main className="max-w-xl mx-auto px-6 py-10">
 
-      <div className="bg-white rounded-2xl
-      border border-slate-200 shadow-sm p-7">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-7">
 
         <h2 className="text-xl font-bold text-slate-800">
           Add Subject
@@ -51,17 +89,24 @@ function SubjectForm({ addSubject }) {
         </p>
 
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-5"
-        >
+        {/* ERROR MESSAGE */}
+
+        {error && (
+          <div className="bg-red-50 border border-red-200
+          text-red-600 rounded-lg p-3 mb-5 text-sm">
+            {error}
+          </div>
+        )}
+
+
+        <form onSubmit={handleSubmit} className="space-y-5">
 
           {/* SUBJECT NAME */}
 
           <div>
 
-            <label className="block text-sm
-            font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium
+            text-slate-700 mb-2">
               Subject Name
             </label>
 
@@ -70,7 +115,6 @@ function SubjectForm({ addSubject }) {
               name="subjectName"
               value={subject.subjectName}
               onChange={handleChange}
-              required
               placeholder="e.g. Web Development"
               className="w-full border border-slate-300
               rounded-lg px-4 py-3 outline-none
@@ -86,8 +130,8 @@ function SubjectForm({ addSubject }) {
 
             <div>
 
-              <label className="block text-sm
-              font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium
+              text-slate-700 mb-2">
                 Theory Marks
               </label>
 
@@ -98,7 +142,6 @@ function SubjectForm({ addSubject }) {
                 onChange={handleChange}
                 min="0"
                 max="100"
-                required
                 className="w-full border border-slate-300
                 rounded-lg px-4 py-3 outline-none
                 focus:ring-2 focus:ring-blue-500"
@@ -109,8 +152,8 @@ function SubjectForm({ addSubject }) {
 
             <div>
 
-              <label className="block text-sm
-              font-medium text-slate-700 mb-2">
+              <label className="block text-sm font-medium
+              text-slate-700 mb-2">
                 ICA Marks
               </label>
 
@@ -121,7 +164,6 @@ function SubjectForm({ addSubject }) {
                 onChange={handleChange}
                 min="0"
                 max="100"
-                required
                 className="w-full border border-slate-300
                 rounded-lg px-4 py-3 outline-none
                 focus:ring-2 focus:ring-blue-500"
@@ -136,8 +178,8 @@ function SubjectForm({ addSubject }) {
 
           <div>
 
-            <label className="block text-sm
-            font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium
+            text-slate-700 mb-2">
               Credits
             </label>
 
@@ -146,8 +188,7 @@ function SubjectForm({ addSubject }) {
               name="credits"
               value={subject.credits}
               onChange={handleChange}
-              min="0"
-              required
+              min="1"
               placeholder="e.g. 4"
               className="w-full border border-slate-300
               rounded-lg px-4 py-3 outline-none
@@ -161,8 +202,8 @@ function SubjectForm({ addSubject }) {
 
           <div>
 
-            <label className="block text-sm
-            font-medium text-slate-700 mb-2">
+            <label className="block text-sm font-medium
+            text-slate-700 mb-2">
               Semester
             </label>
 
@@ -170,7 +211,6 @@ function SubjectForm({ addSubject }) {
               name="semester"
               value={subject.semester}
               onChange={handleChange}
-              required
               className="w-full border border-slate-300
               rounded-lg px-4 py-3 outline-none
               focus:ring-2 focus:ring-blue-500"
@@ -180,29 +220,12 @@ function SubjectForm({ addSubject }) {
                 Select Semester
               </option>
 
-              <option value="1">
-                Semester 1
-              </option>
-
-              <option value="2">
-                Semester 2
-              </option>
-
-              <option value="3">
-                Semester 3
-              </option>
-
-              <option value="4">
-                Semester 4
-              </option>
-
-              <option value="5">
-                Semester 5
-              </option>
-
-              <option value="6">
-                Semester 6
-              </option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
 
             </select>
 
@@ -242,7 +265,6 @@ function SubjectForm({ addSubject }) {
     </main>
 
   );
-
 }
 
 export default SubjectForm;
