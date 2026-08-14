@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #172033;
+}
+
+/* ---------------- HEADER ---------------- */
+
+.app {
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.header {
+  background: #172033;
+  color: white;
+  padding: 28px 8%;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #b9c2d0;
+  font-size: 14px;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.card,
+.result-card {
+  width: 90%;
+  max-width: 850px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: 0 8px 30px rgba(20, 30, 50, 0.08);
+}
+
+/* ---------------- PAGE TITLE ---------------- */
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.page-title h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.page-title p {
+  margin: 5px 0 0;
+  color: #7b8494;
+  font-size: 14px;
+}
+
+.step {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #e9efff;
+  color: #3157c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ---------------- SECTIONS ---------------- */
+
+.section {
+  border-top: 1px solid #e8ebf0;
+  padding-top: 25px;
+  margin-top: 25px;
+}
+
+.section h3 {
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  margin: 0 0 20px;
+  color: #89919e;
+  font-size: 14px;
+}
+
+/* ---------------- FORM ---------------- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  color: #4d5665;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  background: #fafbfc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #3157c8;
+  background: white;
+  box-shadow: 0 0 0 3px #e9efff;
+}
+
+/* ---------------- MARKS ---------------- */
+
+.marks-header {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  padding: 0 15px 8px 45px;
+  color: #89919e;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.subject-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 150px;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.subject-number {
+  font-size: 12px;
+  font-weight: bold;
+  color: #8a94a5;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 12px 22px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.primary-btn {
+  background: #3157c8;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #2648ad;
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: #eef1f5;
+  color: #303a4b;
+}
+
+.secondary-btn:hover {
+  background: #e1e5eb;
+}
+
+.full-btn {
+  width: 160px;
+}
+
+/* ---------------- DETAILS PAGE ---------------- */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.detail {
+  background: #f7f9fc;
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.detail span {
+  display: block;
+  color: #89919e;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.detail strong {
+  font-size: 15px;
+}
+
+/* ---------------- RESULT ---------------- */
+
+.result-card {
+  max-width: 950px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5e8ed;
+}
+
+.result-label {
+  color: #3157c8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.result-header h2 {
+  margin: 5px 0 0;
+  font-size: 26px;
+}
+
+.result-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e9efff;
+  color: #3157c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.result-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.result-info div {
+  background: #f7f9fc;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.result-info span {
+  display: block;
+  color: #89919e;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.result-info strong {
+  font-size: 13px;
+}
+
+/* ---------------- TABLE ---------------- */
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #172033;
+  color: white;
+  padding: 13px;
+  text-align: left;
+  font-size: 13px;
+}
+
+td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e8ebf0;
+  font-size: 14px;
+}
+
+td:first-child,
+th:first-child {
+  width: 60px;
+  text-align: center;
+}
+
+td:nth-child(3),
+td:nth-child(4) {
+  text-align: center;
+}
+
+.grade {
+  background: #e9efff;
+  color: #3157c8;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* ---------------- SUMMARY ---------------- */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.summary-box {
+  border: 1px solid #e5e8ed;
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.summary-box span {
+  display: block;
+  font-size: 11px;
+  color: #89919e;
+  margin-bottom: 8px;
+}
+
+.summary-box strong {
+  font-size: 20px;
+}
+
+.summary-box.highlight {
+  background: #3157c8;
+  color: white;
+  border-color: #3157c8;
+}
+
+.summary-box.highlight span {
+  color: #dce4ff;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.result-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 700px) {
+
+  .card,
+  .result-card {
+    width: 94%;
+    padding: 22px;
+  }
+
+  .form-grid,
+  .details-grid,
+  .result-info,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marks-header {
+    display: none;
+  }
+
+  .subject-row {
+    grid-template-columns: 30px 1fr;
+  }
+
+  .subject-row input:last-child {
+    grid-column: 2;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+}
